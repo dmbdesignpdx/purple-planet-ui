@@ -1,0 +1,22 @@
+import { defineRecipe } from "../../utils/define-recipe";
+
+export const #FILE# = defineRecipe({
+  className: "#FILE#",
+  description: "Styles for the #NAME# component",
+  base: {
+    contain: "paint",
+  },
+  variants: {
+    pos: {
+      rel: {
+        position: "relative",
+      },
+      fix: {
+        position: "fixed",
+      },
+    },
+  },
+  defaultVariants: {
+    pos: "rel",
+  },
+});

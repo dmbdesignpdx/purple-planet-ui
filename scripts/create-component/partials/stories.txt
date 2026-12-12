@@ -1,0 +1,36 @@
+/*
+import type { Meta, StoryObj } from "@storybook/react-vite";
+// import { expect, within } from "storybook/test";
+import { #NAME# } from "./#FILE#";
+
+const meta = {
+  title: "Components/#NAME#",
+  component: #NAME#,
+  tags: ["autodocs"],
+  argTypes: {
+    pos: {
+      control: "select",
+      options: ["rel", "fix"],
+    },
+  },
+} satisfies Meta<typeof #NAME#>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const relative: Story = {
+  args: {
+    pos: "rel"
+  },
+
+  render: (args) => <#NAME# {...args}>#NAME# Component</#NAME#>
+};
+
+export const fixed: Story = {
+  args: {
+    pos: "fix"
+  },
+
+  render: (args) => <#NAME# {...args}>#NAME# Component</#NAME#>
+};
+*/

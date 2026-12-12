@@ -1,4 +1,10 @@
+import { darker, lighter } from "../../utils/color-mix";
 import { defineRecipe } from "../../utils/define-recipe";
+
+const solidHover = darker("colors.primary", 15);
+const outlineRest = lighter("colors.primary", 90);
+const outlineHover = lighter("colors.primary", 84);
+const ghostHover = darker("colors.neutral.100", 3);
 
 export const button = defineRecipe({
   className: "button",
@@ -10,7 +16,7 @@ export const button = defineRecipe({
     minBlockSize: "ui",
     py: "1.25ex",
     px: "2ch",
-    rounded: "xl",
+    rounded: "2xl",
     fontWeight: "semibold",
     letterSpacing: "loose",
     lineHeight: "flat",
@@ -18,6 +24,7 @@ export const button = defineRecipe({
     userSelect: "none",
     borderWidth: "2px",
     borderStyle: "solid",
+    borderColor: "transparent",
     outline: "none",
     _focusVisible: {
       outline: "3px solid {colors.outline}",
@@ -30,28 +37,30 @@ export const button = defineRecipe({
       solid: {
         bg: "primary",
         color: "primary.text",
-        borderColor: "indigo.700",
-        _hover: { bg: "indigo.700" },
+        _hover: { bg: solidHover },
         _active: {
-          bg: "indigo.700",
+          bg: solidHover,
           scale: 0.95,
         },
       },
       outline: {
-        bg: "violet.100",
-        borderColor: "violet.700",
-        color: "violet.700",
-        _hover: { bg: "violet.200" },
+        bg: outlineRest,
+        borderColor: "primary",
+        borderWidth: "2px",
+        color: "primary",
+        _hover: { bg: outlineHover },
         _active: {
-          bg: "violet.200",
+          bg: outlineHover,
           scale: 0.95,
         },
       },
       ghost: {
-        borderColor: "transparent",
-        color: "indigo.700",
-        _hover: { bg: "violet.100", borderColor: "violet.200" },
-        _active: { bg: "violet.100", borderColor: "violet.200", scale: 0.95 },
+        color: "neutral.700",
+        _hover: { bg: ghostHover },
+        _active: {
+          bg: ghostHover,
+          scale: 0.95,
+        },
       },
     },
     size: {

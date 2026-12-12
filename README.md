@@ -2,10 +2,12 @@
 
 Another UI component library and design system for React applications.
 
-Components are built on [Ark UI](https://ark-ui.com) primitives, styled with [Panda CSS](https://panda-css.com), and developed and documented in [Storybook](https://storybook.js.org). The library is early, and currently has two components:
+Components are built on [Ark UI](https://ark-ui.com) primitives, styled with [Panda CSS](https://panda-css.com), and developed and documented in [Storybook](https://storybook.js.org). The library is early, and currently has four components:
 
 - **Button**: `solid`, `outline` and `ghost` variants in `sm`, `md` and `lg` sizes.
+- **Badge**: a small inline label.
 - **Card**: a multi-part component with `Root`, `Header`, `Body` and `Footer` slots.
+- **Accordion**: a collapsible multi-part component with `Root`, `Item`, `ItemTrigger`, `ItemIndicator` and `ItemContent` slots, built on Ark UI's Accordion.
 
 ## Getting started
 
@@ -13,11 +15,11 @@ This project uses [bun](https://bun.sh).
 
 ```bash
 bun install
-bun run codegen   # generates ./styled-system, which components import from
+bun run gen       # generates ./styled-system, which components import from
 bun run dev       # Storybook on http://localhost:6006
 ```
 
-`styled-system/` is generated and git-ignored, so run `bun run codegen` on a fresh checkout and again whenever `panda.config.ts` or a recipe changes.
+`styled-system/` is generated and git-ignored, so run `bun run gen` on a fresh checkout and again whenever `panda.config.ts` or a recipe changes.
 
 ## Scripts
 
@@ -29,9 +31,10 @@ bun run dev       # Storybook on http://localhost:6006
 | `bun run lint`      | Lints and checks import order with Biome            |
 | `bun run format`    | Formats with Biome                                  |
 | `bunx tsc --noEmit` | Typechecks the project                              |
-| `bunx vitest run`   | Runs the stories as tests in headless Chromium      |
+| `bun run test`      | Runs the stories as tests in headless Chromium      |
+| `bun run comp Name` | Scaffolds a new component in `src/components/`      |
 
-Install the browser once before running tests:
+`bun install` installs the Playwright Chromium browser through `postinstall`. If it's missing, run:
 
 ```bash
 bunx playwright install chromium
@@ -42,7 +45,7 @@ bunx playwright install chromium
 ```text
 src/
   components/<name>/   <name>.recipe.ts, <name>.tsx, <name>.stories.tsx
-  utils/               typed recipe helpers (define-recipe.ts, recipe-types.ts)
+  utils/               typed recipe helpers (define-recipe.ts, recipe-types.d.ts), color-mix.ts
   fonts/               Inter variable font
   global.css           cascade layer order
   index.ts             public exports
@@ -60,12 +63,12 @@ panda.config.ts        Panda config and recipe registration
 
 ## Adding a component
 
-1. Create `src/components/<name>/` with a recipe, the component and its stories.
+1. Run `bun run comp <Name>` (optionally `-e <element>`), or create `src/components/<name>/` by hand with a recipe, the component and its stories. The scaffold doesn't register or export anything, and its story template imports from `./badge`, so fix that import.
 2. Write the recipe with `defineRecipe` (a single recipe) or `defineSlotRecipe` (a multi-part one) from `src/utils/define-recipe.ts`. They check variants, slots and style values against your tokens, so typos fail in the recipe file.
 3. Register the recipe in `panda.config.ts`: single recipes under `theme.recipes`, slot recipes under `theme.slotRecipes`.
-4. Run `bun run codegen`, then export the component from `src/index.ts`.
+4. Run `bun run gen`, then export the component from `src/index.ts`.
 
-`button` and `card` are the templates to follow.
+`button` and `card` are the templates to follow. For a component with behaviour that Ark UI provides, such as Accordion, wrap the real Ark parts (for example `ArkAccordion.Root`) instead of `ark.*` elements. See `accordion` as the example.
 
 ## Testing and accessibility
 

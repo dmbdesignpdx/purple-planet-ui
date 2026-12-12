@@ -1,5 +1,6 @@
 import { defineConfig } from "@pandacss/dev";
 
+import { accordion } from "./src/components/accordion/accordion.recipe";
 import { badge } from "./src/components/badge/badge.recipe";
 import { button } from "./src/components/button/button.recipe";
 import { card } from "./src/components/card/card.recipe";
@@ -40,6 +41,12 @@ export default defineConfig({
   globalVars: {
     "--font-inter": "Inter, sans-serif",
   },
+  conditions: {
+    extend: {
+      hover: "&:hover:not(:disabled, [aria-disabled=true])",
+    },
+  },
+  utilities: {},
   theme: {
     extend: {
       tokens: {
@@ -59,6 +66,6 @@ export default defineConfig({
       textStyles,
     },
     recipes: { button, badge },
-    slotRecipes: { card },
+    slotRecipes: { card, accordion },
   },
 });
