@@ -6,6 +6,9 @@ const meta = {
   title: "Components/Card",
   component: Card.Root,
   tags: ["autodocs"],
+  parameters: {
+    controls: { include: [] },
+  },
   argTypes: {},
 } satisfies Meta<typeof Card>;
 

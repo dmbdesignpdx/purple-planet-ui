@@ -2,7 +2,7 @@ import { defineSlotRecipe } from "../../utils/define-recipe";
 
 export const accordion = defineSlotRecipe({
   className: "accordion",
-  slots: ["root", "item", "trigger", "content", "indicator"],
+  slots: ["root", "item", "trigger", "content", "body", "indicator", "arrow"],
   description: "Styles for the Accordion component",
   base: {
     root: {
@@ -35,6 +35,19 @@ export const accordion = defineSlotRecipe({
       _disabled: { cursor: "not-allowed", opacity: 0.5 },
     },
     content: {
+      overflow: "hidden",
+      _open: {
+        animationName: "slideDown",
+        animationDuration: "250ms",
+        animationTimingFunction: "ease-out",
+      },
+      _closed: {
+        animationName: "slideUp",
+        animationDuration: "200ms",
+        animationTimingFunction: "ease-out",
+      },
+    },
+    body: {
       px: "md",
       pb: "md",
     },

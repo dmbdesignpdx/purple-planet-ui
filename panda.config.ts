@@ -4,12 +4,14 @@ import { accordion } from "./src/components/accordion/accordion.recipe";
 import { badge } from "./src/components/badge/badge.recipe";
 import { button } from "./src/components/button/button.recipe";
 import { card } from "./src/components/card/card.recipe";
+import { checkbox } from "./src/components/checkbox/checkbox.recipe";
 import {
   colors,
   fontSizes,
   fonts,
   fontWeights,
   inter,
+  keyframes,
   letterSpacings,
   lineHeights,
   radii,
@@ -63,9 +65,10 @@ export default defineConfig({
       semanticTokens: {
         colors: semanticColors,
       },
+      keyframes,
       textStyles,
     },
     recipes: { button, badge },
-    slotRecipes: { card, accordion },
+    slotRecipes: { card, accordion, checkbox },
   },
 });

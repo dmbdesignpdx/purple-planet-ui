@@ -7,6 +7,9 @@ const meta = {
   component: Button,
   tags: ["autodocs"],
   args: { onClick: fn() },
+  parameters: {
+    controls: { include: ["variant", "size", "disabled"] },
+  },
   argTypes: {
     variant: {
       control: "inline-radio",
@@ -63,6 +66,7 @@ export const disabled: Story = {
   args: { disabled: true, children: "Button" },
   play: async ({ canvasElement, args }) => {
     const button = within(canvasElement).getByRole("button");
+
     await expect(button).toBeDisabled();
     await userEvent.click(button);
     await expect(args.onClick).not.toHaveBeenCalled();
@@ -72,7 +76,9 @@ export const disabled: Story = {
 export const clickable: Story = {
   args: { children: "Button" },
   play: async ({ canvasElement, args }) => {
-    await userEvent.click(within(canvasElement).getByRole("button", { name: "Button" }));
+    const button = within(canvasElement).getByRole("button", { name: "Button" });
+
+    await userEvent.click(button);
     await expect(args.onClick).toHaveBeenCalledOnce();
   },
 };
@@ -80,8 +86,10 @@ export const clickable: Story = {
 export const keyboardActivation: Story = {
   args: { children: "Button" },
   play: async ({ canvasElement, args }) => {
+    const button = within(canvasElement).getByRole("button");
+
     await userEvent.tab();
-    await expect(within(canvasElement).getByRole("button")).toHaveFocus();
+    await expect(button).toHaveFocus();
     await userEvent.keyboard("{Enter}");
     await expect(args.onClick).toHaveBeenCalledOnce();
   },

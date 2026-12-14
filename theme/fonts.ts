@@ -3,7 +3,7 @@ import { defineGlobalFontface, defineTokens } from "@pandacss/dev";
 export const inter = defineGlobalFontface({
   Inter: {
     src: "url(/src/fonts/Inter.ttf) format('truetype') tech(variations)",
-    fontWeight: "400 900",
+    fontWeight: "300 900",
     fontStyle: "normal",
     fontDisplay: "swap",
   },
@@ -16,6 +16,7 @@ export const fonts = defineTokens({
 });
 
 export const fontWeights = defineTokens({
+  light: { value: 300 },
   normal: { value: 400 },
   medium: { value: 500 },
   semibold: { value: 600 },

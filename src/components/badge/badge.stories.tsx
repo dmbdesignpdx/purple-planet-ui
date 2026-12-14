@@ -1,11 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-// import { expect, within } from "storybook/test";
 import { Badge } from "./badge";
 
 const meta = {
   title: "Components/Badge",
   component: Badge,
   tags: ["autodocs"],
+  parameters: {
+    controls: { include: ["purpose"] },
+  },
   argTypes: {
     purpose: {
       control: "select",
@@ -17,42 +19,42 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Neutral: Story = {
+export const neutral: Story = {
   args: {
-    purpose: "neutral"
+    purpose: "neutral",
   },
 
-  render: (args) => <Badge {...args}>Badge</Badge>
+  render: (args) => <Badge {...args}>Neutral</Badge>,
 };
 
 export const info: Story = {
-  render: (args) => (
-    <Badge purpose="info" {...args}>
-      Badge
-    </Badge>
-  ),
+  args: {
+    purpose: "info",
+  },
+
+  render: (args) => <Badge {...args}>Info</Badge>,
 };
 
 export const success: Story = {
-  render: (args) => (
-    <Badge purpose="success" {...args}>
-      Badge
-    </Badge>
-  ),
+  args: {
+    purpose: "success",
+  },
+
+  render: (args) => <Badge {...args}>Success</Badge>,
 };
 
 export const warning: Story = {
-  render: (args) => (
-    <Badge purpose="warning" {...args}>
-      Badge
-    </Badge>
-  ),
+  args: {
+    purpose: "warning",
+  },
+
+  render: (args) => <Badge {...args}>Warning</Badge>,
 };
 
 export const error: Story = {
-  render: (args) => (
-    <Badge purpose="error" {...args}>
-      Badge
-    </Badge>
-  ),
+  args: {
+    purpose: "error",
+  },
+
+  render: (args) => <Badge {...args}>Error</Badge>,
 };
