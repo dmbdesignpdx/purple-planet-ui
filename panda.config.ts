@@ -45,7 +45,8 @@ export default defineConfig({
   },
   conditions: {
     extend: {
-      hover: "&:hover:not(:disabled, [aria-disabled=true])",
+      hover: "&:hover:not(:disabled, [data-disabled], [aria-disabled=true])",
+      groupHover: ".group:hover:not(:disabled, [data-disabled], [aria-disabled=true]) &",
     },
   },
   utilities: {},

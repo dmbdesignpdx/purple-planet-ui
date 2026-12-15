@@ -1,6 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, within } from "storybook/test";
-import { Button } from "./button";
+import { Button, type ButtonProps } from "./button";
+
+const DEFAULT_ARGS = {
+  variant: "solid",
+  size: "md",
+  disabled: false,
+  children: "Button",
+} satisfies ButtonProps;
 
 const meta = {
   title: "Components/Button",
@@ -8,7 +15,7 @@ const meta = {
   tags: ["autodocs"],
   args: { onClick: fn() },
   parameters: {
-    controls: { include: ["variant", "size", "disabled"] },
+    controls: { include: ["variant", "size", "disabled", "children"] },
   },
   argTypes: {
     variant: {
@@ -16,6 +23,8 @@ const meta = {
       options: ["solid", "outline", "ghost"],
     },
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
+    disabled: { control: "boolean" },
+    children: { control: "text" },
   },
 } satisfies Meta<typeof Button>;
 
@@ -23,27 +32,21 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const solid: Story = {
-  render: (args) => (
-    <Button type="button" {...args}>
-      Button
-    </Button>
-  ),
+  args: DEFAULT_ARGS,
+
+  render: (args) => <Button type="button" {...args} />,
 };
 
 export const outline: Story = {
-  render: (args) => (
-    <Button {...args} variant="outline">
-      Button
-    </Button>
-  ),
+  args: { ...DEFAULT_ARGS, variant: "outline", children: "Outline" },
+
+  render: (args) => <Button variant="outline" {...args} />,
 };
 
 export const ghost: Story = {
-  render: (args) => (
-    <Button {...args} variant="ghost">
-      Button
-    </Button>
-  ),
+  args: { ...DEFAULT_ARGS, variant: "ghost", children: "Ghost" },
+
+  render: (args) => <Button variant="ghost" {...args} />,
 };
 
 export const sizes: Story = {

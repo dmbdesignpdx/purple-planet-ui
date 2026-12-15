@@ -11,9 +11,10 @@ export const checkbox = defineSlotRecipe({
       verticalAlign: "top",
       gap: "sm",
       position: "relative",
+
       _disabled: {
         opacity: 0.5,
-        filter: "grayscale(100%)",
+        filter: "grayscale(1)",
       },
     },
     control: {
@@ -28,21 +29,26 @@ export const checkbox = defineSlotRecipe({
       rounded: "sm",
       bg: "transparent",
       color: "surface",
+
       "& svg": {
         width: "85%",
         height: "85%",
       },
+
       _groupHover: {
         borderColor: "primary",
       },
+
       _checked: {
         bg: "primary",
         borderColor: "primary",
       },
+
       _focusVisible: {
         outline: "3px solid {colors.outline}",
         outlineOffset: "3px",
       },
+
       _invalid: {
         borderColor: "rose.500",
       },
@@ -53,6 +59,7 @@ export const checkbox = defineSlotRecipe({
       lineHeight: "md",
       userSelect: "none",
       color: "surface.text",
+
       _groupHover: {
         color: "primary",
       },
@@ -62,5 +69,30 @@ export const checkbox = defineSlotRecipe({
       alignItems: "center",
       justifyContent: "center",
     },
+  },
+  variants: {
+    variant: {
+      default: {
+        root: {
+          px: "sm",
+          py: "sm",
+        },
+      },
+      outline: {
+        root: {
+          border: "1px solid {colors.border}",
+          rounded: "lg",
+          px: "base",
+          py: "base",
+
+          _hover: {
+            borderColor: "primary",
+          },
+        },
+      },
+    },
+  },
+  defaultVariants: {
+    variant: "default",
   },
 });

@@ -9,9 +9,13 @@ const meta = {
   argTypes: {
     disabled: { control: "boolean" },
     required: { control: "boolean" },
+    variant: {
+      control: "inline-radio",
+      options: ["default", "outline"],
+    },
   },
   parameters: {
-    controls: { include: ["disabled", "required"] },
+    controls: { include: ["disabled", "required", "variant"] },
   },
 } satisfies Meta<typeof Checkbox.Root>;
 
@@ -22,6 +26,7 @@ export const Default: Story = {
   args: {
     disabled: false,
     required: false,
+    variant: "default",
   },
 
   render: (args) => (
@@ -32,6 +37,25 @@ export const Default: Story = {
         </Checkbox.Indicator>
       </Checkbox.Control>
       <Checkbox.Label>Default Checkbox</Checkbox.Label>
+      <Checkbox.HiddenInput />
+    </Checkbox.Root>
+  ),
+};
+
+export const Outlined: Story = {
+  args: {
+    disabled: false,
+    required: false,
+  },
+
+  render: (args) => (
+    <Checkbox.Root variant="outline" {...args}>
+      <Checkbox.Control>
+        <Checkbox.Indicator>
+          <Checkbox.CheckIcon />
+        </Checkbox.Indicator>
+      </Checkbox.Control>
+      <Checkbox.Label>Outlined Checkbox</Checkbox.Label>
       <Checkbox.HiddenInput />
     </Checkbox.Root>
   ),

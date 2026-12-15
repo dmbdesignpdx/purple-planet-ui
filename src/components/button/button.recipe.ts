@@ -30,7 +30,7 @@ export const button = defineRecipe({
       outline: "3px solid {colors.outline}",
       outlineOffset: "3px",
     },
-    _disabled: { opacity: 0.5, cursor: "not-allowed" },
+    _disabled: { opacity: 0.5, cursor: "not-allowed", filter: "grayscale(1)" },
   },
   variants: {
     variant: {
