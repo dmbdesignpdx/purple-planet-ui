@@ -1,7 +1,10 @@
+import { definePreview } from "@storybook/react-vite";
 import { withThemeByClassName } from "@storybook/addon-themes";
-import type { Decorator, Preview, ReactRenderer } from "@storybook/react-vite";
+import type { Decorator, ReactRenderer } from "@storybook/react-vite";
 import { useEffect } from "react";
 import { css } from "../styled-system/css";
+import addonDocs from "@storybook/addon-docs";
+import addonA11y from "@storybook/addon-a11y";
 import "../src/global.css";
 
 const canvasClass = css({ bg: "background", color: "background.text" });
@@ -15,7 +18,7 @@ const withCanvasTokens: Decorator = (Story) => {
   return <Story />;
 };
 
-const preview: Preview = {
+export default definePreview({
   parameters: {
     layout: "centered",
     a11y: { test: "error" },
@@ -30,6 +33,5 @@ const preview: Preview = {
       defaultTheme: "light",
     }),
   ],
-};
-
-export default preview;
+  addons: [addonDocs(), addonA11y()],
+});

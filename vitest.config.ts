@@ -5,6 +5,11 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   test: {
+    coverage: {
+      provider: "v8",
+      include: ["src/components/**/*.tsx"],
+      exclude: ["**/*.stories.{ts,tsx}", "**/*.recipe.ts"],
+    },
     projects: [
       {
         extends: true,

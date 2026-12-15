@@ -19,4 +19,4 @@ export const Checkbox = {
   CheckIcon: withContext(CheckIcon, "check"),
 };
 
-export type AccordionProps = React.ComponentProps<(typeof Checkbox)["Root"]>;
+export type CheckboxProps = React.ComponentProps<(typeof Checkbox)["Root"]>;

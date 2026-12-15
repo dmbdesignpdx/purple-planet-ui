@@ -70,4 +70,5 @@ export const button = defineRecipe({
     },
   },
   defaultVariants: { variant: "solid", size: "md" },
+  staticCss: [{ variant: ["*"], size: ["*"] }],
 });

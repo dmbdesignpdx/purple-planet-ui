@@ -9,6 +9,7 @@
     "pandacss",
     "typechecks",
     "unrs",
-    "vite"
+    "vite",
+    "vitest"
   ]
 }

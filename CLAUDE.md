@@ -92,7 +92,13 @@ The types don't catch the wrong bucket. A slot recipe in `recipes` compiles, but
 
 - `.storybook/main.ts` uses the `@storybook/react-vite` framework. It picks up `../src/components/**/*.stories.@(ts|tsx)` and enables these addons: `@chromatic-com/storybook`, `@storybook/addon-vitest`, `@storybook/addon-mcp`, `@storybook/addon-themes`, `@storybook/addon-docs` and `@storybook/addon-a11y`.
 - `.storybook/preview.tsx` sets `a11y: { test: "error" }`, so accessibility violations fail the Vitest story tests. Stories use `layout: "centered"`, which shrink-wraps the story container. A component that fills its container (like Accordion, `inlineSize: 100%`) changes width as its content changes, so give it a fixed-width wrapper with a story `decorators` entry. Don't fix that with `minInlineSize` in the recipe.
-- Stories use CSF3 with `satisfies Meta<typeof X>`, the `autodocs` tag, the title `Components/<Name>`, and `fn()` from `storybook/test` for event-handler args.
+- Stories use CSF3 with `satisfies Meta<typeof X>`, the `autodocs` tag, the title `Components/<Name>`, and `fn()` from `storybook/test` for event-handler args. (CSF 4 is the newer format; moving to it means `definePreview` in `.storybook/preview.tsx` and `preview.meta()` / `meta.story()` in every file. Not done yet.)
+- Story conventions:
+  - Name stories in PascalCase. Name the first one `Default`, then one per notable variant or state (`Outline`, `Disabled`).
+  - Put the default `args` (including `fn()` handlers such as `onClick`, `onCheckedChange`, `onValueChange`) and any shared `render` on `meta`, so a story only lists what differs. Don't repeat a `render` per story.
+  - Use `argTypes` plus `parameters.controls.include` to show only the props worth editing. Add a showcase story (`Sizes`, `Purposes`) for side-by-side comparison.
+  - Write interaction tests as stories with a `play` function. Take `canvas`, `userEvent` and `step` from the play context (not `within(canvasElement)`), and tag them `!autodocs` so the docs page shows only showcase stories. They stay in the sidebar and run in Vitest.
+  - Recipes with variants need `staticCss: [{ variant: ["*"] }]` (list every variant key). Panda only generates a variant's CSS when it finds it written literally in JSX, which args-only stories never do, so without `staticCss` the Controls panel can select a variant that has no styles. Inside a shorthand string, tokens need their category: `"1px solid {colors.border}"`, not `{border}`.
 - `.claude/launch.json` holds the dev-server configuration for the preview tools.
 
 ## Dependencies worth knowing

@@ -1,34 +1,28 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, within } from "storybook/test";
+import preview from "#.storybook/preview";
+import { expect, fn } from "storybook/test";
 import { Checkbox } from "./checkbox";
 
-const meta = {
+const meta = preview.meta({
   title: "Components/Checkbox",
   component: Checkbox.Root,
   tags: ["autodocs"],
+  args: {
+    variant: "default",
+    disabled: false,
+    required: false,
+    onCheckedChange: fn(),
+  },
   argTypes: {
-    disabled: { control: "boolean" },
-    required: { control: "boolean" },
     variant: {
       control: "inline-radio",
       options: ["default", "outline"],
     },
+    disabled: { control: "boolean" },
+    required: { control: "boolean" },
   },
   parameters: {
-    controls: { include: ["disabled", "required", "variant"] },
+    controls: { include: ["variant", "disabled", "required"] },
   },
-} satisfies Meta<typeof Checkbox.Root>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
-  args: {
-    disabled: false,
-    required: false,
-    variant: "default",
-  },
-
   render: (args) => (
     <Checkbox.Root {...args}>
       <Checkbox.Control>
@@ -36,51 +30,70 @@ export const Default: Story = {
           <Checkbox.CheckIcon />
         </Checkbox.Indicator>
       </Checkbox.Control>
-      <Checkbox.Label>Default Checkbox</Checkbox.Label>
+      <Checkbox.Label>Checkbox</Checkbox.Label>
       <Checkbox.HiddenInput />
     </Checkbox.Root>
   ),
-};
+});
 
-export const Outlined: Story = {
-  args: {
-    disabled: false,
-    required: false,
-  },
+/**
+ * Stories
+ */
 
-  render: (args) => (
-    <Checkbox.Root variant="outline" {...args}>
-      <Checkbox.Control>
-        <Checkbox.Indicator>
-          <Checkbox.CheckIcon />
-        </Checkbox.Indicator>
-      </Checkbox.Control>
-      <Checkbox.Label>Outlined Checkbox</Checkbox.Label>
-      <Checkbox.HiddenInput />
-    </Checkbox.Root>
-  ),
-};
+export const Default = meta.story();
 
-export const Disabled: Story = {
-  args: {
-    disabled: true,
-    required: false,
-  },
+export const Outline = meta.story({
+  args: { variant: "outline" },
+});
 
-  render: (args) => (
-    <Checkbox.Root {...args}>
-      <Checkbox.Control>
-        <Checkbox.Indicator>
-          <Checkbox.CheckIcon />
-        </Checkbox.Indicator>
-      </Checkbox.Control>
-      <Checkbox.Label>Disabled Checkbox</Checkbox.Label>
-      <Checkbox.HiddenInput />
-    </Checkbox.Root>
-  ),
+export const Disabled = meta.story({
+  args: { disabled: true },
+  tags: ["!autodocs"],
+});
 
-  play: async ({ canvasElement }) => {
-    const checkbox = within(canvasElement).getByRole("checkbox", { name: "Disabled Checkbox" });
-    await expect(checkbox).toBeDisabled();
-  },
-};
+/**
+ * Tests
+ */
+
+Default.test("Toggles on click", async ({ args, canvas, userEvent, step }) => {
+  const checkbox = canvas.getByRole("checkbox", { name: "Checkbox" });
+
+  await step("Check", async () => {
+    await userEvent.click(canvas.getByText("Checkbox"));
+    await expect(checkbox).toBeChecked();
+    await expect(args.onCheckedChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({ checked: true }),
+    );
+  });
+
+  await step("Uncheck", async () => {
+    await userEvent.click(canvas.getByText("Checkbox"));
+    await expect(checkbox).not.toBeChecked();
+    await expect(args.onCheckedChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({ checked: false }),
+    );
+  });
+});
+
+Default.test("Keyboard can toggle", async ({ canvas, userEvent, step }) => {
+  const checkbox = canvas.getByRole("checkbox", { name: "Checkbox" });
+
+  await step("Focus with Tab", async () => {
+    await userEvent.tab();
+    await expect(checkbox).toHaveFocus();
+  });
+
+  await step("Toggle with Space", async () => {
+    await userEvent.keyboard(" ");
+    await expect(checkbox).toBeChecked();
+  });
+});
+
+Disabled.test("Can not be clicked when disabled", async ({ args, canvas, userEvent }) => {
+  const checkbox = canvas.getByRole("checkbox", { name: "Checkbox" });
+
+  await expect(checkbox).toBeDisabled();
+  await userEvent.click(checkbox);
+  await expect(checkbox).not.toBeChecked();
+  await expect(args.onCheckedChange).not.toHaveBeenCalled();
+});

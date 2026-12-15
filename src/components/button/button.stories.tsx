@@ -1,21 +1,17 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, fn, userEvent, within } from "storybook/test";
-import { Button, type ButtonProps } from "./button";
+import { expect, fn } from "storybook/test";
+import preview from "#.storybook/preview";
+import { Button } from "./button";
 
-const DEFAULT_ARGS = {
-  variant: "solid",
-  size: "md",
-  disabled: false,
-  children: "Button",
-} satisfies ButtonProps;
-
-const meta = {
+const meta = preview.meta({
   title: "Components/Button",
   component: Button,
   tags: ["autodocs"],
-  args: { onClick: fn() },
-  parameters: {
-    controls: { include: ["variant", "size", "disabled", "children"] },
+  args: {
+    variant: "solid",
+    size: "md",
+    disabled: false,
+    children: "Button",
+    onClick: fn(),
   },
   argTypes: {
     variant: {
@@ -26,30 +22,27 @@ const meta = {
     disabled: { control: "boolean" },
     children: { control: "text" },
   },
-} satisfies Meta<typeof Button>;
+  parameters: {
+    controls: { include: ["variant", "size", "disabled", "children"] },
+  },
+});
 
-export default meta;
-type Story = StoryObj<typeof meta>;
+/**
+ * Stories
+ */
 
-export const solid: Story = {
-  args: DEFAULT_ARGS,
+export const Default = meta.story();
 
-  render: (args) => <Button type="button" {...args} />,
-};
+export const Outline = meta.story({
+  args: { variant: "outline", children: "Outline" },
+});
 
-export const outline: Story = {
-  args: { ...DEFAULT_ARGS, variant: "outline", children: "Outline" },
+export const Ghost = meta.story({
+  args: { variant: "ghost", children: "Ghost" },
+});
 
-  render: (args) => <Button variant="outline" {...args} />,
-};
-
-export const ghost: Story = {
-  args: { ...DEFAULT_ARGS, variant: "ghost", children: "Ghost" },
-
-  render: (args) => <Button variant="ghost" {...args} />,
-};
-
-export const sizes: Story = {
+export const Sizes = meta.story({
+  parameters: { controls: { include: ["variant", "disabled"] } },
   render: (args) => (
     <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
       <Button {...args} size="sm">
@@ -63,37 +56,50 @@ export const sizes: Story = {
       </Button>
     </div>
   ),
-};
+});
 
-export const disabled: Story = {
+export const Disabled = meta.story({
   args: { disabled: true, children: "Button" },
-  play: async ({ canvasElement, args }) => {
-    const button = within(canvasElement).getByRole("button");
+  tags: ["!autodocs"],
+});
 
-    await expect(button).toBeDisabled();
-    await userEvent.click(button);
-    await expect(args.onClick).not.toHaveBeenCalled();
-  },
-};
+export const IconOnly = meta.story({
+  args: { children: undefined, "aria-label": "Close" },
+  tags: ["!autodocs"],
+  render: (args) => <Button {...args}>{null}</Button>,
+});
 
-export const clickable: Story = {
-  args: { children: "Button" },
-  play: async ({ canvasElement, args }) => {
-    const button = within(canvasElement).getByRole("button", { name: "Button" });
+/**
+ * Tests
+ */
 
-    await userEvent.click(button);
-    await expect(args.onClick).toHaveBeenCalledOnce();
-  },
-};
+Default.test("Clickable", async ({ args, canvas, userEvent }) => {
+  await userEvent.click(canvas.getByRole("button", { name: "Button" }));
+  await expect(args.onClick).toHaveBeenCalledOnce();
+});
 
-export const keyboardActivation: Story = {
-  args: { children: "Button" },
-  play: async ({ canvasElement, args }) => {
-    const button = within(canvasElement).getByRole("button");
+Default.test("Keyboard actionable", async ({ args, canvas, userEvent, step }) => {
+  const button = canvas.getByRole("button", { name: "Button" });
 
+  await step("Focus with Tab", async () => {
     await userEvent.tab();
     await expect(button).toHaveFocus();
+  });
+
+  await step("Activate with Enter", async () => {
     await userEvent.keyboard("{Enter}");
     await expect(args.onClick).toHaveBeenCalledOnce();
-  },
-};
+  });
+});
+
+Disabled.test("Not clickable when disabled", async ({ args, canvas, userEvent }) => {
+  const button = canvas.getByRole("button", { name: "Button" });
+
+  await expect(button).toBeDisabled();
+  await userEvent.click(button);
+  await expect(args.onClick).not.toHaveBeenCalled();
+});
+
+IconOnly.test("Icon only", async ({ canvas }) => {
+  await expect(canvas.getByRole("button", { name: "Close" })).toBeInTheDocument();
+});

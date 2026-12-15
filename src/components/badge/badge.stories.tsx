@@ -1,60 +1,40 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { Badge } from "./badge";
 
-const meta = {
+const PURPOSES = ["neutral", "info", "success", "warning", "error"] as const;
+
+const meta = preview.meta({
   title: "Components/Badge",
   component: Badge,
   tags: ["autodocs"],
-  parameters: {
-    controls: { include: ["purpose"] },
-  },
+  args: { purpose: "neutral", children: "Badge" },
   argTypes: {
-    purpose: {
-      control: "select",
-      options: ["neutral", "info", "success", "warning", "error"],
-    },
+    purpose: { control: "select", options: PURPOSES },
+    children: { control: "text" },
   },
-} satisfies Meta<typeof Badge>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
-
-export const neutral: Story = {
-  args: {
-    purpose: "neutral",
+  parameters: {
+    controls: { include: ["purpose", "children"] },
   },
+});
 
-  render: (args) => <Badge {...args}>Neutral</Badge>,
-};
+export const Default = meta.story();
 
-export const info: Story = {
-  args: {
-    purpose: "info",
-  },
-
-  render: (args) => <Badge {...args}>Info</Badge>,
-};
-
-export const success: Story = {
-  args: {
-    purpose: "success",
-  },
-
-  render: (args) => <Badge {...args}>Success</Badge>,
-};
-
-export const warning: Story = {
-  args: {
-    purpose: "warning",
-  },
-
-  render: (args) => <Badge {...args}>Warning</Badge>,
-};
-
-export const error: Story = {
-  args: {
-    purpose: "error",
-  },
-
-  render: (args) => <Badge {...args}>Error</Badge>,
-};
+export const Purposes = meta.story({
+  parameters: { controls: { disable: true } },
+  decorators: [
+    (Story) => (
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+        <Story />
+      </div>
+    ),
+  ],
+  render: () => (
+    <>
+      {PURPOSES.map((purpose) => (
+        <Badge key={purpose} purpose={purpose}>
+          {purpose}
+        </Badge>
+      ))}
+    </>
+  ),
+});

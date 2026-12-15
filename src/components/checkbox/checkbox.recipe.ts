@@ -95,4 +95,5 @@ export const checkbox = defineSlotRecipe({
   defaultVariants: {
     variant: "default",
   },
+  staticCss: [{ variant: ["*"] }],
 });

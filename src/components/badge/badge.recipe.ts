@@ -45,4 +45,5 @@ export const badge = defineRecipe({
   defaultVariants: {
     purpose: "neutral",
   },
+  staticCss: [{ purpose: ["*"] }],
 });
