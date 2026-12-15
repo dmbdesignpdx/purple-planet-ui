@@ -64,7 +64,23 @@ const meta = preview.meta({
   ),
 });
 
+/**
+ * Stories
+ */
+
 export const Default = meta.story();
+
+export const Collapsible = meta.story({
+  args: { defaultValue: ["pp-ui"], collapsible: true },
+});
+
+export const NotCollapsible = meta.story({
+  args: { defaultValue: ["pp-ui"], collapsible: false },
+});
+
+/**
+ * Tests
+ */
 
 Default.test("Opens on click", async ({ args, canvas, userEvent, step }) => {
   const trigger = canvas.getByRole("button", FIRST_TRIGGER);
@@ -81,27 +97,6 @@ Default.test("Opens on click", async ({ args, canvas, userEvent, step }) => {
   });
 });
 
-Default.test("Closes when collapsible", async ({ canvas, userEvent, step }) => {
-  const trigger = canvas.getByRole("button", FIRST_TRIGGER);
-
-  await step("Starts open", async () => {
-    await expect(trigger).toHaveAttribute("aria-expanded", "true");
-  });
-
-  await step("Closes on click", async () => {
-    await userEvent.click(trigger);
-    await expect(trigger).toHaveAttribute("aria-expanded", "false");
-    await waitFor(() => expect(canvas.getByText(FIRST_CONTENT)).not.toBeVisible());
-  });
-});
-
-Default.test("Stays open when not collapsible", async ({ canvas, userEvent }) => {
-  const trigger = canvas.getByRole("button", FIRST_TRIGGER);
-
-  await userEvent.click(trigger);
-  await expect(trigger).toHaveAttribute("aria-expanded", "true");
-});
-
 Default.test("Keyboard navigation", async ({ canvas, userEvent, step }) => {
   const [first, second] = canvas.getAllByRole("button");
 
@@ -115,4 +110,25 @@ Default.test("Keyboard navigation", async ({ canvas, userEvent, step }) => {
     await userEvent.keyboard("{Enter}");
     await expect(second).toHaveAttribute("aria-expanded", "true");
   });
+});
+
+Collapsible.test("Closes when collapsible", async ({ canvas, userEvent, step }) => {
+  const trigger = canvas.getByRole("button", FIRST_TRIGGER);
+
+  await step("Starts open", async () => {
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+  });
+
+  await step("Closes on click", async () => {
+    await userEvent.click(trigger);
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+    await waitFor(() => expect(canvas.getByText(FIRST_CONTENT)).not.toBeVisible());
+  });
+});
+
+NotCollapsible.test("Stays open when not collapsible", async ({ canvas, userEvent }) => {
+  const trigger = canvas.getByRole("button", FIRST_TRIGGER);
+
+  await userEvent.click(trigger);
+  await expect(trigger).toHaveAttribute("aria-expanded", "true");
 });

@@ -14,6 +14,7 @@
     "story": "storybook build",
     "test": "vitest run",
     "test:watch": "vitest watch",
+    "test:cover": "vitest run --coverage",
     "comp": "bun -b run scripts/create-component/index.ts"
   },
   "dependencies": {

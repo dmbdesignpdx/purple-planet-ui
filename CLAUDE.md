@@ -24,6 +24,7 @@ bun run lint          # biome check (lint + import ordering)
 bun run format        # biome format --write
 bun run test          # vitest run (all stories as tests)
 bun run test:watch    # vitest watch
+bun run test:cover    # vitest coverage
 bun run comp <Name>   # scaffold a new component (see below)
 ```
 
