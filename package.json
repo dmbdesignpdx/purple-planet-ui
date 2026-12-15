@@ -19,12 +19,12 @@
   },
   "dependencies": {
     "@ark-ui/react": "^5.40.3",
-    "lucide-react": "^1.91.0",
+    "lucide-react": "^1.92.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.10",
+    "@biomejs/biome": "^2.6.11",
     "@chromatic-com/storybook": "5.6.1",
     "@pandacss/dev": "^2.7.0",
     "@pandacss/preset-base": "^2.7.0",
@@ -38,7 +38,7 @@
     "@storybook/react-vite": "^11.0.6",
     "@types/bun": "^1.4.5",
     "@types/node": "^26.6.12",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "@vitest/browser-playwright": "^5.1.2",
@@ -47,7 +47,7 @@
     "playwright": "latest",
     "storybook": "^11.0.6",
     "typescript": "6",
-    "vite": "^8.4.2",
+    "vite": "^8.4.4",
     "vitest": "^5.1.2"
   },
   "packageManager": "bun@1.4.4",
