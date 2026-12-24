@@ -62,8 +62,16 @@ Define recipes with `defineRecipe` (single recipe) or `defineSlotRecipe` (multi-
 ```ts
 export const button = defineRecipe({
   className: "button",
-  base: {/* ... */},
-  variants: { variant: { solid: {/* ... */} } },
+  base: {
+    /* ... */
+  },
+  variants: {
+    variant: {
+      solid: {
+        /* ... */
+      },
+    },
+  },
   defaultVariants: { variant: "solid" },
 });
 ```

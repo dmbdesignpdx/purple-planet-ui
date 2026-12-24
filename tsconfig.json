@@ -12,8 +12,8 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "jsx": "react-jsx",
-    "incremental": true,
+    "incremental": true
   },
   "include": ["**/*.ts", "**/*.tsx", "**/*.d.ts", "**/*.mts", "styled-system"],
-  "exclude": ["node_modules"],
+  "exclude": ["node_modules"]
 }

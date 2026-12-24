@@ -1,5 +1,5 @@
-import preview from "#.storybook/preview";
 import { expect, fn } from "storybook/test";
+import preview from "#.storybook/preview";
 import { Checkbox } from "./checkbox";
 
 const meta = preview.meta({
@@ -89,11 +89,14 @@ Default.test("Keyboard can toggle", async ({ canvas, userEvent, step }) => {
   });
 });
 
-Disabled.test("Can not be clicked when disabled", async ({ args, canvas, userEvent }) => {
-  const checkbox = canvas.getByRole("checkbox", { name: "Checkbox" });
+Disabled.test(
+  "Can not be clicked when disabled",
+  async ({ args, canvas, userEvent }) => {
+    const checkbox = canvas.getByRole("checkbox", { name: "Checkbox" });
 
-  await expect(checkbox).toBeDisabled();
-  await userEvent.click(checkbox);
-  await expect(checkbox).not.toBeChecked();
-  await expect(args.onCheckedChange).not.toHaveBeenCalled();
-});
+    await expect(checkbox).toBeDisabled();
+    await userEvent.click(checkbox);
+    await expect(checkbox).not.toBeChecked();
+    await expect(args.onCheckedChange).not.toHaveBeenCalled();
+  },
+);

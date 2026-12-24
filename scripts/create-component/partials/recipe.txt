@@ -19,4 +19,5 @@ export const #FILE# = defineRecipe({
   defaultVariants: {
     pos: "rel",
   },
+  staticCss: [{ pos: ["*"] }],
 });

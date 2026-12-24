@@ -6,7 +6,8 @@ const ITEMS = [
   {
     value: "pp-ui",
     title: "What is Purple Planet UI?",
-    content: "An opinionated component library for quickly building accessible web apps.",
+    content:
+      "An opinionated component library for quickly building accessible web apps.",
   },
   {
     value: "getting-started",
@@ -112,23 +113,31 @@ Default.test("Keyboard navigation", async ({ canvas, userEvent, step }) => {
   });
 });
 
-Collapsible.test("Closes when collapsible", async ({ canvas, userEvent, step }) => {
-  const trigger = canvas.getByRole("button", FIRST_TRIGGER);
+Collapsible.test(
+  "Closes when collapsible",
+  async ({ canvas, userEvent, step }) => {
+    const trigger = canvas.getByRole("button", FIRST_TRIGGER);
 
-  await step("Starts open", async () => {
-    await expect(trigger).toHaveAttribute("aria-expanded", "true");
-  });
+    await step("Starts open", async () => {
+      await expect(trigger).toHaveAttribute("aria-expanded", "true");
+    });
 
-  await step("Closes on click", async () => {
+    await step("Closes on click", async () => {
+      await userEvent.click(trigger);
+      await expect(trigger).toHaveAttribute("aria-expanded", "false");
+      await waitFor(() =>
+        expect(canvas.getByText(FIRST_CONTENT)).not.toBeVisible(),
+      );
+    });
+  },
+);
+
+NotCollapsible.test(
+  "Stays open when not collapsible",
+  async ({ canvas, userEvent }) => {
+    const trigger = canvas.getByRole("button", FIRST_TRIGGER);
+
     await userEvent.click(trigger);
-    await expect(trigger).toHaveAttribute("aria-expanded", "false");
-    await waitFor(() => expect(canvas.getByText(FIRST_CONTENT)).not.toBeVisible());
-  });
-});
-
-NotCollapsible.test("Stays open when not collapsible", async ({ canvas, userEvent }) => {
-  const trigger = canvas.getByRole("button", FIRST_TRIGGER);
-
-  await userEvent.click(trigger);
-  await expect(trigger).toHaveAttribute("aria-expanded", "true");
-});
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+  },
+);

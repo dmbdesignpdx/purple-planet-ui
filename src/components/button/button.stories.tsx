@@ -78,28 +78,36 @@ Default.test("Clickable", async ({ args, canvas, userEvent }) => {
   await expect(args.onClick).toHaveBeenCalledOnce();
 });
 
-Default.test("Keyboard actionable", async ({ args, canvas, userEvent, step }) => {
-  const button = canvas.getByRole("button", { name: "Button" });
+Default.test(
+  "Keyboard actionable",
+  async ({ args, canvas, userEvent, step }) => {
+    const button = canvas.getByRole("button", { name: "Button" });
 
-  await step("Focus with Tab", async () => {
-    await userEvent.tab();
-    await expect(button).toHaveFocus();
-  });
+    await step("Focus with Tab", async () => {
+      await userEvent.tab();
+      await expect(button).toHaveFocus();
+    });
 
-  await step("Activate with Enter", async () => {
-    await userEvent.keyboard("{Enter}");
-    await expect(args.onClick).toHaveBeenCalledOnce();
-  });
-});
+    await step("Activate with Enter", async () => {
+      await userEvent.keyboard("{Enter}");
+      await expect(args.onClick).toHaveBeenCalledOnce();
+    });
+  },
+);
 
-Disabled.test("Not clickable when disabled", async ({ args, canvas, userEvent }) => {
-  const button = canvas.getByRole("button", { name: "Button" });
+Disabled.test(
+  "Not clickable when disabled",
+  async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole("button", { name: "Button" });
 
-  await expect(button).toBeDisabled();
-  await userEvent.click(button);
-  await expect(args.onClick).not.toHaveBeenCalled();
-});
+    await expect(button).toBeDisabled();
+    await userEvent.click(button);
+    await expect(args.onClick).not.toHaveBeenCalled();
+  },
+);
 
 IconOnly.test("Icon only", async ({ canvas }) => {
-  await expect(canvas.getByRole("button", { name: "Close" })).toBeInTheDocument();
+  await expect(
+    canvas.getByRole("button", { name: "Close" }),
+  ).toBeInTheDocument();
 });

@@ -8,7 +8,11 @@ export type ButtonProps = React.ComponentProps<typeof StyledButton> & {
   "aria-label"?: string;
 };
 
-export const Button = ({ children, "aria-label": label, ...props }: ButtonProps) => (
+export const Button = ({
+  children,
+  "aria-label": label,
+  ...props
+}: ButtonProps) => (
   <StyledButton aria-label={children ? undefined : label} {...props}>
     {children}
   </StyledButton>
